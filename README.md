@@ -96,9 +96,12 @@ for m in haiku sonnet opus; do python3 analysis/rescore.py $m; done
 python3 analysis/analyze.py --corrected haiku sonnet opus
 python3 analysis/extract.py && python3 analysis/patterns_agg.py   # study 2 reading patterns
 python3 analysis/files.py && python3 analysis/files_agg.py        # per-task explorer data
+python3 analysis/blog_export.py                                   # data for the interactive web report
 ```
 
-Outputs go to `analysis/out/`.
+Outputs go to `analysis/out/`. `blog_export.py` writes the interactive web
+report's data to `analysis/out/web/`: aggregates, plus each run's tool calls in
+order (tool name, path or search, records seen), without any tool output.
 
 ## Rerun the experiments
 
