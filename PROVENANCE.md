@@ -11,7 +11,7 @@ below lives in cleanroom and is what dates the predictions.
 |---|---|
 | `studies/1-index-format/` | `experiments/index-format/` at `5578fca` |
 | `studies/2-confirmation/` | `experiments/index-format-2/` at `1a84893` |
-| `analysis/` | `experiments/index-format-2/analysis/`, plus `study1.py` and `study1_patterns.py`, written for this repository to regenerate study 1's numbers |
+| `analysis/` | `experiments/index-format-2/analysis/`, plus `study1.py` and `study1_patterns.py`, written for this repository to regenerate study 1's numbers, and `blog_export.py`, which writes the web report's data |
 | `report/index.html` | the published report, with paths updated to this layout |
 | `data/` | the harness's `runs/` folders, see `data/README.md` |
 
@@ -20,6 +20,12 @@ The study folders are byte-for-byte copies, with two exceptions:
 - the study 2 README's "Analysis" section, updated for the new paths;
 - generated `arms/` folders, which are left out. Run `build.py` to recreate
   them.
+
+`analysis/files.py` has one fix over the cleanroom copy. Some agents opened
+files by absolute path inside the run's clone, and those paths were not
+shortened, so the same file could be counted twice under two names. The fix
+changed 8 of the 180 groups in the per-task explorer (report appendix A,
+already updated). No other number in the report comes from this script.
 
 `PREDICTIONS.md` is unchanged. It still refers to `../index-format`, which is
 now `../1-index-format`.

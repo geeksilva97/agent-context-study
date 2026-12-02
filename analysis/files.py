@@ -9,7 +9,7 @@ HDR = re.compile(r'^\s*(?:\d+[\t→]\s*)?#{1,2} (\d{4})\. ', re.M)
 PATH = re.compile(r'(?:[\w.-]*shopfront/)?((?:src|test|docs|edge)/[\w./-]+\.\w+|package\.json|README\.md|CLAUDE\.md)')
 READCMD = re.compile(r'\b(cat|head|tail|sed\s+-n|nl|less|more|bat)\b')
 def rel(p):
-    m = re.search(r'shopfront/(.+)$', p)
+    m = re.search(r'shopfront/(.+)$', p) or re.search(r'/clones/[^/]+/(.+)$', p)
     return m.group(1) if m else p
 def rtext(x): return x if isinstance(x, str) else "".join(y.get("text", "") for y in x if isinstance(y, dict))
 SOURCES = [("1", "sonnet", "index-format"), ("1", "opus", "index-format-opus"), ("1", "haiku", "index-format-haiku"),
